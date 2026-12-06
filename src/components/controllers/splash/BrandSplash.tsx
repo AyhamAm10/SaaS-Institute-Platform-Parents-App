@@ -13,7 +13,7 @@ function Content({ label }: { label: string }) {
       <AmbientBackground variant="login" />
       <Stack flex={1} align="center" justify="center" gap="lg">
         <BrandMark size="xl" glow />
-        <Text variant="title" align="center">{BRAND.name}</Text>
+        <Text variant="title" align="center">{theme.institute?.name ?? BRAND.name}</Text>
         <ActivityIndicator color={theme.brandAccent} />
         <Text variant="caption" tone="muted">{label}</Text>
       </Stack>

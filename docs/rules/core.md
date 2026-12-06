@@ -1,6 +1,6 @@
 # parents-app rules (binding)
 
-One Expo app for guardians (`FAMILY`) and students (`STUDENT`) of ONE institute (معهد جيل السلام). Arabic only, RTL. Read `docs/features/mobile-app.md` (workspace `docs/`) first. Expo changed: check https://docs.expo.dev/versions/v57.0.0/ when unsure. The architecture mirrors `admin-dashboard` (controller components); the identity comes from the dashboard theme.
+One Expo app for guardians (`FAMILY`) and students (`STUDENT`). Arabic only, RTL. Read `docs/features/mobile-app.md` (workspace `docs/`) first. Expo changed: check https://docs.expo.dev/versions/v57.0.0/ when unsure. The architecture mirrors `admin-dashboard` (controller components).
 
 ## Layers (top to bottom; each may import only from layers below it)
 1. `src/core/brand/` + `src/core/theme/`: identity, tokens, metrics, ThemeProvider. The ONLY source of colors, radii, spacing, shadows, font families, durations. Hex/rgba literals are allowed only here.
@@ -19,7 +19,7 @@ One Expo app for guardians (`FAMILY`) and students (`STUDENT`) of ONE institute 
 - Tokens are ported from `admin-dashboard/src/theme/tokens.ts` (same key names: `bg surface surfaceSolid subtle border textPrimary/Secondary/Muted brandPrimary brandAccent brandAccentText brandAccentSoft successText... glass* blob*`, plus `ring*`, `fab`). Light = warm canvas #F5F3F0 + frosted glass + ink actions; dark = #0E0E10 smoked glass. Orange #F16726 is an ACCENT (ring, glow, active dot, late); ink #141416 is the primary action color.
 - Status: present = success green, late = orange family (`warning` tone), absent = danger brick, excused = slate info. Text tones use the darker `*Text` shades for AA; solid shades only for bars, dots and rings. Text on orange: ink, or white only for large/bold text.
 - `src/__tests__/theme.test.ts` pins dashboard parity (values, key names) and AA contrast pairs; run it after touching tokens.
-- Brand module: `core/brand` (name constants, ink color) and `core/brand/logo.ts` (asset). Institute colors/logo/name from `GET /mobile/me` are NOT used for theming; a multi-institute build swaps only `core/brand` + `core/theme/tokens.*`.
+- Institute identity is resolved in `core/brand` and mapped to semantic tokens in `core/theme`. The bundled design remains the fallback.
 - Font: Alexandria 300/400/500/600 via `expo-font` (`core/theme/fonts.ts`); never set `fontWeight` with it. Western digits (`core/format`). Dynamic Type stays on (capped at 1.5x, display 1.2x).
 
 ## Code

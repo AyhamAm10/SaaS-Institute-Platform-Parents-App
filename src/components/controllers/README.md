@@ -13,6 +13,7 @@ Folder shape per controller: `init/` (props, variant maps) · `state/` (only if 
 | `AmbientBackground` | 2-3 drifting orange blobs (static on Reduce Motion) | none | `variant` | used by `Screen` |
 | `Header` | Top row | none | `title`, `onBack`, `start`, `end` | `<Header title="..." onBack={back} end={<Bell/>} />` |
 | `BrandMark` | Institute logo, rounded square | none | `size` `sm lg xl`, `glow` | `<BrandMark size="xl" glow />` |
+| `AvailabilityModal` | Full-screen blocking message with scrollable content | none | `label`, optional `onClose` | Android update prompt |
 | `Card` | Surface | `Card.Header`, `Card.Body` | `variant` `glass solid hero tinted`, `tone` (tinted), `padding`, `gap`, `onPress`, `label`, `fill` | `<Card variant="hero" padding="xl">..</Card>` |
 | `GlassSurface` | Frosted layer (BlurView + translucent fallback) | none | `strength` `soft strong`, `radius`, `shadow`, `glow` | internal to Card, TabBar, Sheet |
 | `HeroStat` | Big ring + legend | `HeroStat.Ring`, `HeroStat.Legend` | Ring: `percent caption suffix label replayKey`; Legend: `items[{key,label,valueText,percent,tone}]` | `<HeroStat><HeroStat.Ring .../><HeroStat.Legend items={..}/></HeroStat>` |

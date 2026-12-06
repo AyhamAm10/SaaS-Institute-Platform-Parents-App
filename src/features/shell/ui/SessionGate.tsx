@@ -8,12 +8,15 @@ import { useSession } from '@/core/auth/store';
 import { ar } from '@/core/strings/ar';
 import { useAppFonts } from '@/core/theme/fonts';
 import { useTheme } from '@/core/theme/ThemeProvider';
+import { useAndroidReleaseQuery } from '../useAndroidReleaseQuery';
+import { AndroidUpdateView } from './AndroidUpdateView';
 
 /** Splash while the session/fonts load, then the signed-out or signed-in navigators. */
 export function SessionGate() {
   const status = useSession((s) => s.status);
   const theme = useTheme();
   const fontsReady = useAppFonts();
+  const update = useAndroidReleaseQuery();
 
   useEffect(() => {
     void restoreSession();
@@ -40,6 +43,7 @@ export function SessionGate() {
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>
+      {update.release && <AndroidUpdateView {...update} release={update.release} />}
     </>
   );
 }

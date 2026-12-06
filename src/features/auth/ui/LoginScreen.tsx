@@ -1,11 +1,13 @@
 import { Controller } from 'react-hook-form';
 import { BrandMark, Button, Card, Reveal, Screen, Stack, Text, TextField } from '@/components/controllers';
 import { BRAND } from '@/core/brand';
+import { useTheme } from '@/core/theme/ThemeProvider';
 import { ar } from '@/core/strings/ar';
 import { useLoginForm } from '../hooks/useLoginForm';
 
 /** Ink canvas, big orange glow, logo + institute name, then a glass form card. */
 export function LoginScreen() {
+  const { institute, invitedCode } = useTheme();
   const { form, needsCode, formError, submit, submitting } = useLoginForm();
   const { control, formState: { errors } } = form;
 
@@ -14,7 +16,7 @@ export function LoginScreen() {
       <Reveal index={0}>
         <Stack align="center" gap="md">
           <BrandMark size="xl" glow />
-          <Text variant="title" align="center" accessibilityRole="header">{BRAND.name}</Text>
+          <Text variant="title" align="center" accessibilityRole="header">{institute?.name ?? BRAND.name}</Text>
           <Text tone="muted" align="center">{ar.auth.subtitle}</Text>
         </Stack>
       </Reveal>
@@ -29,7 +31,7 @@ export function LoginScreen() {
               textContentType="password" autoComplete="current-password" autoCapitalize="none" returnKeyType={needsCode ? 'next' : 'go'}
               onSubmitEditing={needsCode ? undefined : submit} error={errors.password?.message} />
           )} />
-          {needsCode ? (
+          {(needsCode || !invitedCode) ? (
             <Controller control={control} name="instituteCode" render={({ field }) => (
               <TextField label={ar.auth.instituteCode} hint={ar.auth.instituteCodeHint} value={field.value ?? ''} onChangeText={field.onChange}
                 onBlur={field.onBlur} autoCapitalize="characters" returnKeyType="go" onSubmitEditing={submit} error={errors.instituteCode?.message} />

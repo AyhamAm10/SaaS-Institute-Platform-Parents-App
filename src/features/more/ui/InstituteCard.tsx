@@ -14,7 +14,7 @@ export function InstituteCard() {
       <Row gap="md">
         <BrandMark />
         <Stack flex={1}>
-          <Text variant="heading" accessibilityRole="header">{BRAND.name}</Text>
+          <Text variant="heading" accessibilityRole="header">{inst.name || BRAND.name}</Text>
           {inst.address ? <Text variant="caption" tone="muted" accessibilityLabel={`${ar.more.address}: ${inst.address}`}>{inst.address}</Text> : null}
         </Stack>
       </Row>

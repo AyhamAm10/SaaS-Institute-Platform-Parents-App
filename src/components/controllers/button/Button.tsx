@@ -24,7 +24,7 @@ export function Button({ label, onPress, variant = 'primary', icon, loading, dis
   const theme = useTheme();
   const look: Record<ButtonVariant, { bg: string; tone: TextTone; border: string; shadow?: string }> = {
     primary: { bg: theme.brandPrimary, tone: 'onPrimary', border: 'transparent', shadow: theme.elev2 },
-    accent: { bg: theme.brandAccent, tone: 'ink', border: 'transparent', shadow: theme.brandGlow },
+    accent: { bg: theme.brandAccent, tone: 'onAccent', border: 'transparent', shadow: theme.brandGlow },
     ghost: { bg: theme.glassBgStrong, tone: 'primary', border: theme.glassBorder, shadow: theme.elev1 },
     danger: { bg: theme.dangerSoft, tone: 'danger', border: theme.dangerBorder },
   };

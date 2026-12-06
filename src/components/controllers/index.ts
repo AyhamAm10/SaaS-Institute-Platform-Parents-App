@@ -3,6 +3,7 @@ export type { AmbientVariant } from './ambient';
 export { AppRoot } from './app-root';
 export { Avatar } from './avatar';
 export { BrandMark } from './brand-mark';
+export { AvailabilityModal } from './availability-modal';
 export { Button } from './button';
 export { CalendarGrid } from './calendar-grid';
 export type { CalendarCell } from './calendar-grid';

@@ -11,10 +11,10 @@ void SplashScreen.preventAutoHideAsync();
 /** Root of the app: visual providers, data client, then the session gate. */
 export function RootShell() {
   return (
-    <AppRoot>
-      <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={queryClient}>
+      <AppRoot>
         <SessionGate />
-      </QueryClientProvider>
-    </AppRoot>
+      </AppRoot>
+    </QueryClientProvider>
   );
 }
