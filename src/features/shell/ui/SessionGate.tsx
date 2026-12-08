@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { BRAND } from '@/core/brand';
+import { darkTokens } from '@/core/theme/tokens';
+import { StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandSplash } from '@/components/controllers';
 import { restoreSession } from '@/core/auth/actions';
 import { watchForUpdates } from '@/core/updates/ota';
@@ -15,6 +19,9 @@ import { AndroidUpdateView } from './AndroidUpdateView';
 export function SessionGate() {
   const status = useSession((s) => s.status);
   const theme = useTheme();
+  const isLogin = status === 'signedOut';
+  const footerTheme = isLogin ? darkTokens : theme;
+  const insets = useSafeAreaInsets();
   const fontsReady = useAppFonts();
   const update = useAndroidReleaseQuery();
 
@@ -43,7 +50,15 @@ export function SessionGate() {
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>
+      <View style={[styles.credit, { backgroundColor: isLogin ? BRAND.ink : theme.bg, paddingBottom: Math.max(insets.bottom, 4) }]}>
+        <Text style={[styles.creditText, { color: footerTheme.textPrimary }]}>developed by Ayham Ashram</Text>
+      </View>
       {update.release && <AndroidUpdateView {...update} release={update.release} />}
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  credit: { alignItems: 'center', paddingTop: 4 },
+  creditText: { fontSize: 10, opacity: 0.7, writingDirection: 'ltr' },
+});

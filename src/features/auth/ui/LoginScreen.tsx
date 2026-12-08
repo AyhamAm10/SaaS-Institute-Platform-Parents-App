@@ -1,3 +1,4 @@
+import { channel } from 'expo-updates';
 import { Controller } from 'react-hook-form';
 import { BrandMark, Button, Card, Reveal, Screen, Stack, Text, TextField } from '@/components/controllers';
 import { BRAND } from '@/core/brand';
@@ -16,7 +17,7 @@ export function LoginScreen() {
       <Reveal index={0}>
         <Stack align="center" gap="md">
           <BrandMark size="xl" glow />
-          <Text variant="title" align="center" accessibilityRole="header">{institute?.name ?? BRAND.name}</Text>
+          <Text variant="title" align="center" accessibilityRole="header">{institute?.name ?? (channel === 'institutes' ? 'تطبيق الأهل والطلاب' : BRAND.name)}</Text>
           <Text tone="muted" align="center">{ar.auth.subtitle}</Text>
         </Stack>
       </Reveal>
