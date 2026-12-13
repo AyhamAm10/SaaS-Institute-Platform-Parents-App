@@ -1,5 +1,5 @@
 import { BrandMark, Button, Card, Row, Stack, Text } from '@/components/controllers';
-import { BRAND } from '@/core/brand';
+import { appBrand } from '@/core/brand/app-brand';
 import { useSession } from '@/core/auth/store';
 import { ar } from '@/core/strings/ar';
 import { openUrl, telUrl, whatsappUrl } from '../utils/contact';
@@ -14,7 +14,7 @@ export function InstituteCard() {
       <Row gap="md">
         <BrandMark />
         <Stack flex={1}>
-          <Text variant="heading" accessibilityRole="header">{inst.name || BRAND.name}</Text>
+          <Text variant="heading" accessibilityRole="header">{inst.name || appBrand.name}</Text>
           {inst.address ? <Text variant="caption" tone="muted" accessibilityLabel={`${ar.more.address}: ${inst.address}`}>{inst.address}</Text> : null}
         </Stack>
       </Row>

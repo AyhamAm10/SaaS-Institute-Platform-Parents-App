@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { BRAND } from '@/core/brand';
+import { appBrand } from '@/core/brand/app-brand';
 import { darkTokens } from '@/core/theme/tokens';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -50,7 +50,7 @@ export function SessionGate() {
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>
-      <View style={[styles.credit, { backgroundColor: isLogin ? BRAND.ink : theme.bg, paddingBottom: Math.max(insets.bottom, 4) }]}>
+      <View style={[styles.credit, { backgroundColor: isLogin ? appBrand.ink : theme.bg, paddingBottom: Math.max(insets.bottom, 4) }]}>
         <Text style={[styles.creditText, { color: footerTheme.textPrimary }]}>developed by Ayham Ashram</Text>
       </View>
       {update.release && <AndroidUpdateView {...update} release={update.release} />}

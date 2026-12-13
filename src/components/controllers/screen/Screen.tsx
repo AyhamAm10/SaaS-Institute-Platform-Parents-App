@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, RefreshControl, ScrollView, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BRAND } from '@/core/brand';
+import { appBrand } from '@/core/brand/app-brand';
 import { MAX_WIDTH, space } from '@/core/theme/metrics';
 import { ThemeScope, useTheme } from '@/core/theme/ThemeProvider';
 import { AmbientBackground, type AmbientVariant } from '../ambient';
@@ -29,7 +29,7 @@ function Body({ header, children, ambient = 'dawn', withTabBar, refreshing = fal
   const bottom = insets.bottom + space.xl + (withTabBar ? TAB_BAR_HEIGHT + space.xl : 0);
   const column = { width: '100%', maxWidth: MAX_WIDTH, alignSelf: 'center', paddingHorizontal: space.lg } as const;
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: canvas === 'ink' ? BRAND.ink : theme.bg }}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: canvas === 'ink' ? appBrand.ink : theme.bg }}>
       {canvas === 'ink' ? <StatusBar style="light" /> : null}
       <AmbientBackground variant={ambient} />
       <View style={{ flex: 1, paddingTop: insets.top }}>

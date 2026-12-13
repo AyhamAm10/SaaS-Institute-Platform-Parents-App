@@ -1,6 +1,7 @@
 import { Redirect } from 'expo-router';
 import { Share } from 'react-native';
-import { BRAND } from '@/core/brand';
+import { useTheme } from '@/core/theme/ThemeProvider';
+import { appBrand } from '@/core/brand/app-brand';
 import { Button, Card, EmptyState, QueryBoundary, Reveal, Screen, SectionHeader, Skeleton, Stack } from '@/components/controllers';
 import { useSelectedChild } from '@/core/auth/hooks';
 import { useIsFamily } from '@/core/auth/store';
@@ -14,6 +15,7 @@ import { PaymentsList } from './PaymentsList';
 import { TotalsCard } from './TotalsCard';
 
 export function FinanceScreen() {
+  const { institute } = useTheme();
   const isFamily = useIsFamily();
   const query = useFinance();
   const child = useSelectedChild();
@@ -44,7 +46,7 @@ export function FinanceScreen() {
                 label={ar.finance.share}
                 icon="share-social"
                 variant="ghost"
-                onPress={() => void Share.share({ message: buildStatement(child?.fullName ?? '', BRAND.name, data, todayYmd()) })}
+                onPress={() => void Share.share({ message: buildStatement(child?.fullName ?? '', institute?.name ?? appBrand.name, data, todayYmd()) })}
               />
             </>
           )
