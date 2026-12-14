@@ -12,6 +12,25 @@ npx expo start              # press a / i / w, or scan with a dev build
 ```
 Expo Go works for most screens; for the forced RTL layout on a fresh install use a development build (`npx expo run:android` / `run:ios`).
 
+## General institutes Android releases
+
+Publish from `main` for `me.ayhamashram.institute.parents`. The EAS Update channel
+and APK build profile are both `institutes`. Use the release script from a
+clean checkout:
+
+```powershell
+./scripts/release-android.ps1 -Action Update -Message "Describe the update"
+./scripts/release-android.ps1 -Action Build
+```
+
+The APK build uses the configured EAS Firebase file and signing credentials.
+Publish the signed APK under `institute-parents` in the platform dashboard.
+The Jeel Al-Salam APKs and OTA updates use `alsalam`.
+
+Keep the existing `eas.json` contents and CRLF line endings on `main` to preserve
+the runtime fingerprint of installed general APKs. The release script and app
+config select the general build profile independently of the legacy EAS entries.
+
 ## Environment
 | Variable | Meaning |
 |---|---|
