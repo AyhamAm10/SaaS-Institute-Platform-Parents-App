@@ -3,7 +3,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { appBrand } from '@/core/brand/app-brand';
 import { darkTokens } from '@/core/theme/tokens';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandSplash } from '@/components/controllers';
 import { restoreSession } from '@/core/auth/actions';
@@ -50,15 +50,27 @@ export function SessionGate() {
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>
-      <View style={[styles.credit, { backgroundColor: isLogin ? appBrand.ink : theme.bg, paddingBottom: Math.max(insets.bottom, 4) }]}>
-        <Text style={[styles.creditText, { color: footerTheme.textPrimary }]}>developed by Ayham Ashram</Text>
-      </View>
+      <Text style={[styles.credit, {
+        backgroundColor: isLogin ? appBrand.ink : theme.bg,
+        color: footerTheme.textSecondary,
+        paddingBottom: Math.max(insets.bottom, 8),
+      }]}>
+        {'تصميم وتطوير '}
+        <Text style={{ color: footerTheme.brandAccentText }}>{'\u2066Ayham Ashram\u2069'}</Text>
+      </Text>
       {update.release && <AndroidUpdateView {...update} release={update.release} />}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  credit: { alignItems: 'center', paddingTop: 4 },
-  creditText: { fontSize: 10, opacity: 0.7, writingDirection: 'ltr' },
+  credit: {
+    fontFamily: 'Alexandria_700Bold',
+    fontSize: 12,
+    lineHeight: 18,
+    textAlign: 'center',
+    writingDirection: 'rtl',
+    paddingHorizontal: 16,
+    paddingTop: 4,
+  },
 });
