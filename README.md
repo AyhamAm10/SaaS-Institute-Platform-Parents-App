@@ -12,6 +12,28 @@ npx expo start              # press a / i / w, or scan with a dev build
 ```
 Expo Go works for most screens; for the forced RTL layout on a fresh install use a development build (`npx expo run:android` / `run:ios`).
 
+## Jeel Al-Salam Android releases
+
+Use the `alsalam` Git branch for the installed Jeel Al-Salam app
+(`me.ayhamashram.jil.parents`). Its EAS Update channel and APK build profile are both
+`preview`. The app checks for signed APKs under the `parents` release key.
+
+From this repository on `alsalam`, publish a JavaScript or asset update with:
+
+```powershell
+./scripts/release-android.ps1 -Action Update -Message "Describe the update"
+```
+
+For native changes, build a signed APK with `./scripts/release-android.ps1 -Action Build`
+and publish it on the Jeel Al-Salam release track in the platform dashboard. The
+build profile increments the Android build code. Leave the existing package and
+signing credentials in place so the APK can upgrade installed copies.
+
+OTA updates reach only builds with the same runtime fingerprint. Check the
+fingerprint against the installed target build before publishing. Keep `eas.json`
+with LF line endings because Expo hashes its contents. The general
+apps use the separate `institutes` channel from `main`.
+
 ## Environment
 | Variable | Meaning |
 |---|---|
