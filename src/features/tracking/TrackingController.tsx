@@ -53,15 +53,15 @@ function TrackingPanel({ active }: { active: boolean }) {
       if (result === labels.off) await status.refetch();
     },
   });
-  if (family && !child) return null;
   const expiry = local.data;
   const off = status.data === false;
   useEffect(() => {
-    if (!expiry) return;
-    if (off) { void local.refetch(); return; }
+    if (typeof expiry !== 'number' || off) return;
     const timer = setTimeout(() => void local.refetch(), Math.max(0, expiry - Date.now()));
     return () => clearTimeout(timer);
   }, [off, expiry, local.refetch]);
+  if (family && !child) return null;
+
   return (
     <Card gap="sm">
       <Text variant="heading" accessibilityRole="header">
@@ -75,7 +75,7 @@ function TrackingPanel({ active }: { active: boolean }) {
       {!family && !off && (expiry || status.data) ? (
         Platform.OS !== 'android' ? <Text tone="muted">{labels.unsupported}</Text> : <>
           <Text variant="caption" tone="muted">{labels.note}</Text>
-          {expiry ? <Text>{labels.until} {new Date(expiry).toLocaleTimeString('ar')}</Text> : null}
+          {expiry === true ? <Text>{labels.active}</Text> : expiry ? <Text>{labels.until} {new Date(expiry).toLocaleTimeString('ar')}</Text> : null}
           {sharing.isError || sharing.data ? (
             <Text tone="muted">{sharing.isError ? labels.failed : sharing.data}</Text>
           ) : null}

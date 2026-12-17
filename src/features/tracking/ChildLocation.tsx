@@ -35,7 +35,7 @@ function ChildMap({ id, onDisabled }: Props) {
   return <>
     <LocationMap point={point} />
     <Text variant="caption" tone="muted">
-      {labels.updated} {new Date(point.capturedAt).toLocaleTimeString('ar')} · {labels.accuracy} ±{Math.ceil(point.accuracy)} م
+      {Date.now() - point.capturedAt > 180000 ? labels.stale : labels.updated} {new Date(point.capturedAt).toLocaleString('ar')} · {labels.accuracy} ±{Math.ceil(point.accuracy)} م
     </Text>
   </>;
 }
