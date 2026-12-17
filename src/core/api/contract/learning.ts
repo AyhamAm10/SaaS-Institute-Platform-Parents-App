@@ -28,6 +28,7 @@ export interface ExamResult {
   examId: number;
   title: string;
   date: string;
+  weight?: number; weightedMark?: number | null; contribution?: number | null;
   score: number | null;
   max: number;
   percent: number | null;
@@ -37,6 +38,7 @@ export interface ExamResult {
 export interface SubjectResults {
   subjectId: number;
   subject: string;
+  sectionId?: number; subjectMax?: number; finalMark?: number | null;
   averagePercent: number | null;
   results: ExamResult[];
 }

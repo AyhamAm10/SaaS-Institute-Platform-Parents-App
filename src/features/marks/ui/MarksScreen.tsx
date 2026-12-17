@@ -39,7 +39,7 @@ export function MarksScreen() {
             <SectionHeader title={ar.marks.subjects} />
             {data.subjects.length === 0
               ? <Card><EmptyState art="medal" title={ar.marks.empty} /></Card>
-              : data.subjects.map((s, i) => <Reveal key={s.subjectId} index={i + 1}><SubjectCard item={s} /></Reveal>)}
+              : data.subjects.map((s, i) => <Reveal key={s.sectionId + '-' + s.subjectId} index={i + 1}><SubjectCard item={s} /></Reveal>)}
             <UpcomingExams items={data.upcoming} />
           </>
         )}

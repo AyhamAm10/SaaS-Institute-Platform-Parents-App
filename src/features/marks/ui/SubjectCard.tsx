@@ -16,7 +16,7 @@ export function SubjectCard({ item }: { item: SubjectResults }) {
       <ListItem
         leading={<MiniRing percent={item.averagePercent} tone={tone === 'neutral' || tone === 'warning' ? 'brand' : tone} />}
         title={item.subject}
-        subtitle={exams}
+        subtitle={item.finalMark == null ? exams : exams + ' · المحصّلة ' + formatNumber(item.finalMark) + ' من ' + formatNumber(item.subjectMax ?? 100)}
         trailing={open ? 'chevron-up' : 'chevron-down'}
         label={`${item.subject}، ${ar.home.average} ${formatPercent(item.averagePercent)}، ${exams}`}
         onPress={() => setOpen((v) => !v)}
@@ -29,10 +29,13 @@ export function SubjectCard({ item }: { item: SubjectResults }) {
               <ListItem
                 key={r.examId}
                 title={r.title}
-                subtitle={formatDayMonth(r.date)}
+                subtitle={formatDayMonth(r.date) + (r.weight == null ? '' : ' · الوزن ' + formatNumber(r.weight))}
                 end={
                   <Stack align="end" gap="xs">
                     <Text variant="label" tabular>{missed ? '—' : `${formatNumber(r.score ?? 0)} / ${formatNumber(r.max)}`}</Text>
+                    {r.contribution != null && <Text variant="caption" tone="muted" tabular>
+                      مساهمته {formatNumber(r.contribution)} من {formatNumber(item.subjectMax ?? 100)}
+                    </Text>}
                     {missed
                       ? <StatusPill label={r.status === 'ABSENT' ? ar.marks.absent : ar.marks.pending} />
                       : <StatusPill label={formatPercent(r.percent)} tone={percentTone(r.percent)} />}
