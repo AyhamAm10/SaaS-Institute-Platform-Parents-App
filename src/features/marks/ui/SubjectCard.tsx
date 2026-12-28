@@ -29,7 +29,7 @@ export function SubjectCard({ item }: { item: SubjectResults }) {
               <ListItem
                 key={r.examId}
                 title={r.title}
-                subtitle={formatDayMonth(r.date) + (r.weight == null ? '' : ' · الوزن ' + formatNumber(r.weight))}
+                subtitle={formatDayMonth(r.date) + (r.weight == null ? '' : ' · الوزن ' + formatNumber(r.weight) + (Number(r.weight) > 100 ? '' : '%'))}
                 end={
                   <Stack align="end" gap="xs">
                     <Text variant="label" tabular>{missed ? '—' : `${formatNumber(r.score ?? 0)} / ${formatNumber(r.max)}`}</Text>

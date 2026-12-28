@@ -30,12 +30,12 @@ export function overviewFor(studentId: number, withFinance: boolean): Overview {
     marks: {
       averagePercent: sara ? 86 : 74,
       latest: [
-        { examId: 1, subject: 'الرياضيات', title: 'مذاكرة الفصل الأول', date: daysFromToday(-3), score: 46, max: 50, percent: 92 },
+        { examId: 1, subject: 'الرياضيات', title: 'اختبار الفصل الأول', date: daysFromToday(-3), score: 46, max: 50, percent: 92 },
         { examId: 2, subject: 'الفيزياء', title: 'اختبار قصير', date: daysFromToday(-8), score: 17, max: 20, percent: 85 },
-        { examId: 3, subject: 'اللغة العربية', title: 'مذاكرة النحو', date: daysFromToday(-15), score: 38, max: 50, percent: 76 },
+        { examId: 3, subject: 'اللغة العربية', title: 'اختبار النحو', date: daysFromToday(-15), score: 38, max: 50, percent: 76 },
       ],
       upcoming: [
-        { examId: 9, subject: 'الكيمياء', title: 'مذاكرة الفصل الثاني', date: daysFromToday(2) },
+        { examId: 9, subject: 'الكيمياء', title: 'اختبار الفصل الثاني', date: daysFromToday(2) },
         { examId: 10, subject: 'اللغة الإنكليزية', title: 'اختبار المحادثة', date: daysFromToday(6) },
       ],
     },

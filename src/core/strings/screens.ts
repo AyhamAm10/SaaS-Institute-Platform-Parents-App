@@ -38,8 +38,8 @@ export const home = {
   remaining: 'المتبقي',
   nextDue: 'الاستحقاق القادم',
   settled: 'لا مبالغ مستحقة',
-  upcomingExams: 'المذاكرات القادمة',
-  noUpcoming: 'لا مذاكرات قريبة',
+  upcomingExams: 'الاختبارات القادمة',
+  noUpcoming: 'لا اختبارات قريبة',
   attendanceMonth: 'الحضور',
   thisMonth: 'ملخص آخر 30 يوماً',
   rateUnknown: 'لا بيانات',
@@ -72,13 +72,13 @@ export const marks = {
   title: 'العلامات',
   overall: 'المعدل العام',
   subjects: 'المواد',
-  upcoming: 'المذاكرات القادمة',
+  upcoming: 'الاختبارات القادمة',
   empty: 'لا علامات بعد',
   noAverage: 'لا معدل بعد',
   absent: 'غائب',
   pending: 'بانتظار العلامة',
-  noUpcoming: 'لا مذاكرات قادمة',
-  exams: { one: 'مذاكرة واحدة', two: 'مذاكرتان', few: 'مذاكرات', many: 'مذاكرة' },
+  noUpcoming: 'لا اختبارات قادمة',
+  exams: { one: 'اختبار واحد', two: 'اختباران', few: 'اختبارات', many: 'اختبار' },
 } as const;
 
 export const notes = {

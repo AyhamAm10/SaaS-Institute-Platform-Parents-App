@@ -12,7 +12,7 @@ export function formatMoney(amount: number, currency: Currency): string {
   return currency === 'USD' ? `$${n}` : `${n} ${ar.currency.SYP}`;
 }
 
-/** Arabic noun forms by count: 1, 2, 3-10, 11+ (e.g. مذاكرة واحدة / مذاكرتان / 3 مذاكرات / 12 مذاكرة). */
+/** Arabic noun forms by count: 1, 2, 3-10, 11+ (e.g. اختبار واحد / اختباران / 3 اختبارات / 12 اختبار). */
 export interface CountForms { one: string; two: string; few: string; many: string }
 
 export function countText(n: number, forms: CountForms): string {

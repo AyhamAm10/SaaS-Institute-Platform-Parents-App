@@ -15,8 +15,8 @@ const n = (
 /** Mock inbox (both roles), newest first; read state and switches live in memory. */
 const inbox: ServerNotification[] = [
   n(7, 'ATTENDANCE_ARRIVAL', 'وصل أحمد إلى المعهد', 'سُجّل الحضور الساعة 07:58', '/attendance', at(0, '07:58')),
-  n(6, 'EXAM_RESULT', 'صدرت علامة الرياضيات', 'أحمد: 46 من 50 في المذاكرة الأولى', '/marks', at(0, '13:10')),
-  n(5, 'EXAM_SCHEDULED', 'مذاكرة جديدة: الكيمياء', 'المذاكرة الثانية يوم 2026/11/20 - أحمد', '/marks', at(1, '18:30')),
+  n(6, 'EXAM_RESULT', 'صدرت علامة الرياضيات', 'أحمد: 46 من 50 في الاختبار الأولى', '/marks', at(0, '13:10')),
+  n(5, 'EXAM_SCHEDULED', 'اختبار جديد: الكيمياء', 'الاختبار الثانية يوم 2026/11/20 - أحمد', '/marks', at(1, '18:30')),
   n(4, 'ATTENDANCE_LATE', 'أحمد متأخر اليوم', 'وصل إلى المعهد الساعة 08:25', '/attendance', at(1, '08:25'), true),
   n(3, 'PAYMENT_RECEIVED', 'تم استلام دفعة', 'إيصال رقم 412: 1,000,000 ل.س عن أحمد', '/finance', at(3, '12:15'), true),
   n(2, 'STUDENT_NOTE', 'ملاحظة من الإدارة', 'أحمد: نرجو الانتباه إلى انتظام الحضور هذا الأسبوع', '/notes', at(4, '10:00'), true),
